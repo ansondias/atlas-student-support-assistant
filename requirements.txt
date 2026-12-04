@@ -1,0 +1,3 @@
+# Only the SDK for the provider you use is needed; both are listed so any key works.
+anthropic>=2.17.0   # Claude (default when ANTHROPIC_API_KEY is set)
+openai>=1.40.0      # OpenAI / Groq / Gemini / OpenRouter / local Ollama (OpenAI-compatible endpoints)

@@ -1,0 +1,467 @@
+[
+  {
+    "query": "I'm S2001 and I failed Computer Networks. Can I still apply for the supplementary exam, and what will it cost?",
+    "entities": {
+      "student_ids": [
+        "S2001"
+      ]
+    },
+    "tools_offered": [
+      "check_result_status",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Yes, you can apply for the supplementary exam since results were declared 3 days ago (within the 5-day application window). The fee is Rs 1,500 for Computer Networks.",
+      "documents_used": [
+        "supplementary_exams.txt"
+      ],
+      "reasoning": "Tool shows results for student S2001 were declared 3 days ago, and supplementary applications are allowed within 5 days of result declaration for courses with an F grade."
+    },
+    "tool_calls": [
+      {
+        "name": "check_result_status",
+        "args": {
+          "student_id": "S2001",
+          "semester": 3
+        },
+        "result": {
+          "found": true,
+          "student_id": "S2001",
+          "semester": 3,
+          "status": "Declared",
+          "declared_days_ago": 3,
+          "grades": {
+            "Data Structures": "A+",
+            "DBMS": "B+",
+            "Operating Systems": "A",
+            "Computer Networks": "F"
+          },
+          "sgpa": 6.0,
+          "policy_annotation (revaluation_policy.txt, supplementary_exams.txt)": {
+            "revaluation_window": "7 days; declared 3 days ago -> open (4 days left)",
+            "supplementary_window": "5 days; declared 3 days ago -> open (2 days left)",
+            "active_backlogs (supplementary_exams.txt: courses with F count as active backlogs)": [
+              "Computer Networks"
+            ],
+            "gpa_note": "sgpa is this semester's GPA only. CGPA (across all semesters) is NOT available from any tool - do not treat SGPA as CGPA; say CGPA could not be verified."
+          }
+        }
+      }
+    ],
+    "docs_seen": [
+      "supplementary_exams.txt",
+      "revaluation_policy.txt",
+      "result_publication.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "What is the status of ticket TKT-7001?",
+    "entities": {
+      "ticket_ids": [
+        "TKT-7001"
+      ]
+    },
+    "tools_offered": [
+      "get_ticket_status",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Ticket TKT-7001 is currently Open and assigned to the Examination Cell under the Exam category (created 3 days ago).",
+      "documents_used": [],
+      "reasoning": "Called get_ticket_status for TKT-7001 and reported the returned ticket status and details directly."
+    },
+    "tool_calls": [
+      {
+        "name": "get_ticket_status",
+        "args": {
+          "ticket_id": "TKT-7001"
+        },
+        "result": {
+          "found": true,
+          "ticket_id": "TKT-7001",
+          "status": "Open",
+          "assigned_to": "Examination Cell",
+          "category": "Exam",
+          "created_days_ago": 3
+        }
+      }
+    ],
+    "docs_seen": [
+      "exam_eligibility_hall_ticket.txt",
+      "library_rules.txt",
+      "exam_hall_rules.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "Is my revaluation REV-3001 done yet?",
+    "entities": {
+      "revaluation_ids": [
+        "REV-3001"
+      ]
+    },
+    "tools_offered": [
+      "check_revaluation_status",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Your revaluation request REV-3001 for Operating Systems is still under evaluation (submitted 5 working days ago).",
+      "documents_used": [],
+      "reasoning": "The revaluation status tool shows request REV-3001 is currently 'Under Evaluation'."
+    },
+    "tool_calls": [
+      {
+        "name": "check_revaluation_status",
+        "args": {
+          "request_id": "REV-3001"
+        },
+        "result": {
+          "found": true,
+          "request_id": "REV-3001",
+          "student_id": "S2004",
+          "course": "Operating Systems",
+          "status": "Under Evaluation",
+          "submitted_working_days_ago": 5
+        }
+      }
+    ],
+    "docs_seen": [
+      "revaluation_policy.txt",
+      "result_publication.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "Please request a transcript for S2003.",
+    "entities": {
+      "student_ids": [
+        "S2003"
+      ]
+    },
+    "tools_offered": [
+      "request_certificate",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Your request for a transcript (Request ID: CERT-8101) has been successfully created. The fee is Rs 500, and it will be ready in 7 working days once payment is completed on the portal.",
+      "documents_used": [],
+      "reasoning": "The student requested a transcript for student ID S2003, and the certificate request tool successfully generated the request with the correct fee and processing time."
+    },
+    "tool_calls": [
+      {
+        "name": "request_certificate",
+        "args": {
+          "student_id": "S2003",
+          "certificate_type": "transcript"
+        },
+        "result": {
+          "success": true,
+          "request_id": "CERT-8101",
+          "certificate_type": "transcript",
+          "fee_inr": 500,
+          "working_days": 7,
+          "status": "Requested - pay the fee on the portal to start processing"
+        }
+      }
+    ],
+    "docs_seen": [
+      "certificates_bonafide_transcript.txt",
+      "attendance_policy.txt",
+      "library_rules.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "How much does a duplicate degree certificate cost?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "A duplicate degree certificate costs Rs 2,000 and requires an affidavit.",
+      "documents_used": [
+        "certificates_bonafide_transcript.txt"
+      ],
+      "reasoning": "The certificate policy explicitly states that a duplicate degree certificate is Rs 2,000 with an affidavit required."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "certificates_bonafide_transcript.txt",
+      "attendance_policy.txt",
+      "library_rules.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "Has my result been declared?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "clarification_needed",
+    "final": {
+      "status": "clarification_needed",
+      "answer": "Could you please provide your student ID so I can check your result status? In general, results are published on the student portal within 30 days of the last exam of the semester.",
+      "documents_used": [
+        "result_publication.txt"
+      ],
+      "reasoning": "The student asked about their result declaration, but no student ID was provided to check individual records. General result publication information from the policy is supplied."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "result_publication.txt",
+      "supplementary_exams.txt",
+      "revaluation_policy.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "S2003 here. Will my merit scholarship be renewed this July?",
+    "entities": {
+      "student_ids": [
+        "S2003"
+      ]
+    },
+    "tools_offered": [
+      "check_attendance",
+      "check_result_status",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Your overall attendance is 90.2% (which meets the 80% requirement) and you have no active backlogs from this semester. However, your cumulative CGPA across all semesters is not available in our records, so renewal depends on whether your overall CGPA is 8.0 or above.",
+      "documents_used": [
+        "scholarship_renewal.txt"
+      ],
+      "reasoning": "Checked overall attendance (90.2% >= 80%) and backlog status (none) via tools, but CGPA could not be verified from tool outputs, so full eligibility cannot be confirmed per scholarship_renewal.txt."
+    },
+    "tool_calls": [
+      {
+        "name": "check_result_status",
+        "args": {
+          "semester": 3,
+          "student_id": "S2003"
+        },
+        "result": {
+          "found": true,
+          "student_id": "S2003",
+          "semester": 3,
+          "status": "Declared",
+          "declared_days_ago": 10,
+          "grades": {
+            "Data Structures": "O",
+            "DBMS": "A+",
+            "Operating Systems": "O",
+            "Computer Networks": "A+"
+          },
+          "sgpa": 9.5,
+          "policy_annotation (revaluation_policy.txt, supplementary_exams.txt)": {
+            "revaluation_window": "7 days; declared 10 days ago -> closed (3 days past)",
+            "supplementary_window": "5 days; declared 10 days ago -> closed (5 days past)",
+            "active_backlogs (supplementary_exams.txt: courses with F count as active backlogs)": "none - no F grades this semester",
+            "gpa_note": "sgpa is this semester's GPA only. CGPA (across all semesters) is NOT available from any tool - do not treat SGPA as CGPA; say CGPA could not be verified."
+          }
+        }
+      },
+      {
+        "name": "check_attendance",
+        "args": {
+          "student_id": "S2003"
+        },
+        "result": {
+          "found": true,
+          "student_id": "S2003",
+          "name": "Meera Desai",
+          "course_attendance_percent": {
+            "Data Structures": 92,
+            "DBMS": 88,
+            "Operating Systems": 90,
+            "Computer Networks": 91
+          },
+          "overall_percent": 90.2,
+          "updated": "last Monday",
+          "policy_annotation (attendance_policy.txt, per course)": {
+            "Data Structures": "92% >= 75%: meets the attendance requirement",
+            "DBMS": "88% >= 75%: meets the attendance requirement",
+            "Operating Systems": "90% >= 75%: meets the attendance requirement",
+            "Computer Networks": "91% >= 75%: meets the attendance requirement"
+          }
+        }
+      }
+    ],
+    "docs_seen": [
+      "scholarship_renewal.txt",
+      "library_rules.txt",
+      "grading_system.txt",
+      "supplementary_exams.txt",
+      "revaluation_policy.txt",
+      "attendance_policy.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "What is today's canteen menu?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "not_available",
+    "final": {
+      "status": "not_available",
+      "answer": "I do not have information regarding today's canteen menu.",
+      "documents_used": [],
+      "reasoning": "The query asks for canteen information, which is not covered by the academic and exam support policies or backend tools."
+    },
+    "tool_calls": [],
+    "docs_seen": [],
+    "error": null
+  },
+  {
+    "query": "What is the attendance of S2099?",
+    "entities": {
+      "student_ids": [
+        "S2099"
+      ]
+    },
+    "tools_offered": [
+      "check_attendance",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "No student record was found for ID S2099.",
+      "documents_used": [],
+      "reasoning": "The attendance tool returned that no student was found for ID S2099."
+    },
+    "tool_calls": [
+      {
+        "name": "check_attendance",
+        "args": {
+          "student_id": "S2099"
+        },
+        "result": {
+          "found": false,
+          "message": "No student found with ID S2099."
+        }
+      }
+    ],
+    "docs_seen": [
+      "attendance_policy.txt",
+      "scholarship_renewal.txt",
+      "exam_eligibility_hall_ticket.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "Can I leave the exam hall 30 minutes after the exam starts?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "No, you cannot leave the exam hall 30 minutes after the exam starts. According to the exam hall rules, no one may leave during the first 45 minutes of the exam.",
+      "documents_used": [
+        "exam_hall_rules.txt"
+      ],
+      "reasoning": "The exam hall rules explicitly state that no one may leave during the first 45 minutes, so leaving at 30 minutes is not permitted."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "exam_hall_rules.txt",
+      "exam_eligibility_hall_ticket.txt",
+      "result_publication.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "I'm S2002. My DBMS internal marks are missing on the portal, please raise a ticket.",
+    "entities": {
+      "student_ids": [
+        "S2002"
+      ]
+    },
+    "tools_offered": [
+      "check_result_status",
+      "raise_ticket",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "A support ticket (ID: TKT-7101) has been raised for your missing DBMS internal marks, assigned to the Academic Office with an expected response within 2 working days.",
+      "documents_used": [],
+      "reasoning": "The student requested to raise a ticket for missing internal marks, and the raise_ticket tool successfully generated ticket TKT-7101."
+    },
+    "tool_calls": [
+      {
+        "name": "raise_ticket",
+        "args": {
+          "category": "Exam",
+          "student_id": "S2002",
+          "description": "DBMS internal marks missing on the portal for student S2002"
+        },
+        "result": {
+          "success": true,
+          "ticket_id": "TKT-7101",
+          "status": "Open",
+          "assigned_to": "Academic Office",
+          "expected_response": "2 working days"
+        }
+      }
+    ],
+    "docs_seen": [
+      "grading_system.txt",
+      "exam_eligibility_hall_ticket.txt",
+      "revaluation_policy.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "How much do I owe the library?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "clarification_needed",
+    "final": {
+      "status": "clarification_needed",
+      "answer": "To check your library dues, please provide your student ID. In general, library dues are charged at Rs 5 per day per overdue book.",
+      "documents_used": [],
+      "reasoning": "The query asks for a personal value (library dues) but no student ID was provided. The library rules state the fine rate of Rs 5 per day per overdue book."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "library_rules.txt",
+      "exam_eligibility_hall_ticket.txt",
+      "id_card_replacement.txt"
+    ],
+    "error": null
+  }
+]

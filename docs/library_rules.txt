@@ -1,0 +1,3 @@
+Library Rules
+Each student can borrow 4 books for 14 days; books can be renewed twice. Fine: Rs 5 per day per overdue book. Lost book: twice the book price plus Rs 200. Reference books are not issued. The digital library is available 24x7.
+Library dues must be cleared for hall tickets and no-dues certificates.

@@ -1,0 +1,122 @@
+[
+  {
+    "query": "What is the minimum attendance to appear in exams?",
+    "answer": "The minimum attendance required to appear in exams is 75% in each course.",
+    "source": "document: attendance_policy.txt",
+    "confidence_or_reasoning": "The attendance policy states that the minimum required attendance in each course is 75%. | mode=llm | status=answered | retrieved: exam_eligibility_hall_ticket.txt, exam_hall_rules.txt, attendance_policy.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is attendance condonation and what does it cost?",
+    "answer": "Attendance condonation is a relief provision for students with between 65% and 74.99% attendance in a course, allowing them to appear for exams if they have a valid reason (medical certificate or university-authorised activity). It costs Rs 500 per course and must be applied for within 3 working days of the attendance shortage list being published, for at most 2 courses per semester.",
+    "source": "document: attendance_policy.txt",
+    "confidence_or_reasoning": "The attendance policy defines condonation eligibility for the 65% to 74.99% bracket, the fee of Rs 500 per course, the application window of 3 working days, and the limit of at most 2 courses per semester. | mode=llm | status=answered | retrieved: attendance_policy.txt, exam_eligibility_hall_ticket.txt, revaluation_policy.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What happens if my attendance is below 65%?",
+    "answer": "If your attendance falls below 65% in a course, you are detained in that course (no condonation is allowed) and must repeat the course in its next offering.",
+    "source": "document: attendance_policy.txt",
+    "confidence_or_reasoning": "The attendance policy states that attendance below 65% results in detention with no condonation, requiring the course to be repeated. | mode=llm | status=answered | retrieved: attendance_policy.txt, scholarship_renewal.txt, grading_system.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What are the pass marks and the grade point for A+?",
+    "answer": "To pass a course, a student needs at least 40% overall (with internal assessment worth 40 marks and the end-semester exam worth 60 marks) and at least 40% in the end-semester exam. For an A+ grade, the mark range is 80-89, which corresponds to a grade point of 9 on the 10-point scale.",
+    "source": "document: grading_system.txt",
+    "confidence_or_reasoning": "The grading system policy explicitly states the passing criteria (40% overall and 40% in the end-sem) and the grading scale where A+ corresponds to 80-89 marks and 9 grade points. | mode=llm | status=answered | retrieved: grading_system.txt, revaluation_policy.txt, supplementary_exams.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "How do I apply for revaluation and what is the fee?",
+    "answer": "You can apply for revaluation on the portal within 7 days of result declaration. The fee is Rs 1,000 per course.",
+    "source": "document: revaluation_policy.txt",
+    "confidence_or_reasoning": "The revaluation policy explicitly states the application window (7 days from result declaration) and the fee (Rs 1,000 per course). | mode=llm | status=answered | retrieved: revaluation_policy.txt, attendance_policy.txt, supplementary_exams.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is the supplementary exam fee and the maximum grade?",
+    "answer": "The supplementary exam fee is Rs 1,500 per course, and the maximum grade obtainable in a supplementary attempt is A (8 points).",
+    "source": "document: supplementary_exams.txt",
+    "confidence_or_reasoning": "The supplementary exam policy explicitly states the fee of Rs 1,500 per course and the maximum grade of A (8 points). | mode=llm | status=answered | retrieved: supplementary_exams.txt, revaluation_policy.txt, result_publication.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "I lost my ID card. What should I do?",
+    "answer": "Report the loss to campus security to get a free one-day temporary pass. For a permanent replacement, the fee is Rs 300 and the new card will be ready in 5 working days.",
+    "source": "document: id_card_replacement.txt",
+    "confidence_or_reasoning": "The query asks what to do upon losing an ID card, which is directly addressed by the id_card_replacement policy stating the reporting procedure, temporary pass, replacement fee, and processing time. | mode=llm | status=answered | retrieved: id_card_replacement.txt, exam_hall_rules.txt, scholarship_renewal.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is the library fine for a late book?",
+    "answer": "The library fine for a late book is Rs 5 per day per overdue book.",
+    "source": "document: library_rules.txt",
+    "confidence_or_reasoning": "The library rules policy document specifies the exact fine amount for overdue books. | mode=llm | status=answered | retrieved: library_rules.txt, exam_hall_rules.txt, hostel_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Until when can I change my elective?",
+    "answer": "Elective courses can be added or dropped on the portal within the first 10 calendar days of the semester. Between day 11 and day 15, a change requires HOD approval and a Rs 500 fee, and no changes are allowed after day 15.",
+    "source": "document: add_drop_courses.txt",
+    "confidence_or_reasoning": "The query asks about the deadline to change an elective, which is directly answered by the add/drop policy giving the day limits, approval requirement, and fee. | mode=llm | status=answered | retrieved: add_drop_courses.txt, grievance_antiragging.txt, exam_eligibility_hall_ticket.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is the anti-ragging helpline?",
+    "answer": "The 24x7 anti-ragging helpline is 1800-000-0001, and action on ragging complaints is initiated within 24 hours.",
+    "source": "document: grievance_antiragging.txt",
+    "confidence_or_reasoning": "The anti-ragging helpline and action timeframe are directly stated in the grievance and anti-ragging policy document. | mode=llm | status=answered | retrieved: grievance_antiragging.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is my attendance? ID S2003.",
+    "answer": "Your attendance per course is: Data Structures: 92%, DBMS: 88%, Operating Systems: 90%, and Computer Networks: 91% (overall: 90.2%).",
+    "source": "tool: check_attendance",
+    "confidence_or_reasoning": "Retrieved live attendance percentages for student S2003 across all enrolled courses using the check_attendance tool. | mode=llm | status=answered | tools called: check_attendance(student_id=S2003) | retrieved: attendance_policy.txt, scholarship_renewal.txt, exam_eligibility_hall_ticket.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Has the semester 3 result for S2002 been declared?",
+    "answer": "No, the semester 3 results for student S2002 have not been declared yet (the last exam was 12 days ago).",
+    "source": "tool: check_result_status",
+    "confidence_or_reasoning": "The check_result_status tool indicates the result status is 'Not Declared' for student S2002 in semester 3. | mode=llm | status=answered | tools called: check_result_status(semester=3, student_id=S2002) | retrieved: result_publication.txt, supplementary_exams.txt, revaluation_policy.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What are my library dues? ID S2004.",
+    "answer": "Your library dues are Rs 1,450, which includes 1 lost book (Operating System Concepts, priced at Rs 625).",
+    "source": "tool: check_library_dues",
+    "confidence_or_reasoning": "Called check_library_dues for S2004, returning Rs 1,450 in dues and details. | mode=llm | status=answered | tools called: check_library_dues(student_id=S2004) | retrieved: library_rules.txt, exam_eligibility_hall_ticket.txt, id_card_replacement.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is the status of revaluation request REV-3002?",
+    "answer": "Revaluation request REV-3002 for Computer Networks is completed. The marks changed from 38 to 44, and the grade improved from F to C.",
+    "source": "tool: check_revaluation_status",
+    "confidence_or_reasoning": "The live tool check_revaluation_status returned the completion status and updated marks for REV-3002. | mode=llm | status=answered | tools called: check_revaluation_status(request_id=REV-3002) | retrieved: revaluation_policy.txt, result_publication.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Please request a bonafide certificate for S2001.",
+    "answer": "Your bonafide certificate request for student ID S2001 has been registered (Request ID: CERT-8101). The fee is Rs 100, and it will be ready in 2 working days after payment on the portal.",
+    "source": "tool: request_certificate",
+    "confidence_or_reasoning": "The student explicitly asked for a bonafide certificate, so the request_certificate tool was called successfully and the details from its output are reported. | mode=llm | status=answered | tools called: request_certificate(student_id=S2001, certificate_type=bonafide) | retrieved: certificates_bonafide_transcript.txt, attendance_policy.txt, library_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "I'm S2002. Can I get a hall ticket for Data Structures?",
+    "answer": "You cannot get a hall ticket for Data Structures because your attendance in that course is 62% (detained, as it is below 65%) and you have Rs 150 in outstanding library dues.",
+    "source": "document: exam_eligibility_hall_ticket.txt + tool: check_attendance + tool: check_library_dues",
+    "confidence_or_reasoning": "Data Structures attendance is 62% (<65% detention threshold) and library dues are Rs 150, violating the hall ticket eligibility policy. | mode=llm | status=answered | tools called: check_attendance(student_id=S2002); check_library_dues(student_id=S2002) | retrieved: exam_eligibility_hall_ticket.txt, exam_hall_rules.txt, library_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "I'm S2004. Can I still appear for Computer Networks?",
+    "answer": "You are not yet eligible to appear for Computer Networks because your attendance is 68% (which requires condonation approval since it falls in the 65–74.99% band) and you have Rs 1,450 in library dues. You can become eligible if your condonation is approved and you clear your library dues.",
+    "source": "document: exam_eligibility_hall_ticket.txt + tool: check_attendance + tool: check_library_dues",
+    "confidence_or_reasoning": "Student S2004 has 68% attendance in Computer Networks (requiring condonation) and Rs 1,450 library dues, both of which must be resolved for exam eligibility according to the hall ticket policy. | mode=llm | status=answered | tools called: check_attendance(student_id=S2004); check_library_dues(student_id=S2004) | retrieved: exam_eligibility_hall_ticket.txt, exam_hall_rules.txt, library_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "S2003 here - results were declared and I want revaluation for Operating Systems.",
+    "answer": "For student S2003, results for semester 3 were declared 10 days ago. The revaluation application window is 7 days from result declaration, so the deadline has passed. Furthermore, you received an O grade in Operating Systems, so revaluation is not needed.",
+    "source": "document: revaluation_policy.txt + tool: check_result_status",
+    "confidence_or_reasoning": "Checked result status for S2003 (declared 10 days ago) and applied the 7-day revaluation policy window from revaluation_policy.txt. | mode=llm | status=answered | tools called: check_result_status(student_id=S2003, semester=3) | retrieved: result_publication.txt, revaluation_policy.txt, supplementary_exams.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Does the hostel Wi-Fi have a speed limit?",
+    "answer": "I don't have that information. The hostel rules policy document does not mention anything about Wi-Fi speed limits.",
+    "source": "none",
+    "confidence_or_reasoning": "The retrieved hostel rules document contains information about curfew, leave, visitors, and fines, but has no mention of Wi-Fi or internet speed limits. | mode=llm | status=not_available | retrieved: hostel_rules.txt | grounding: all figures found in evidence | confidence: n/a"
+  },
+  {
+    "query": "How many classes can I miss?",
+    "answer": "Could you please provide your Student ID and the specific course you are asking about so I can check your current attendance? In general, the minimum attendance required is 75% in each course. If your attendance falls between 65% and 74.99%, you may apply for condonation with a valid reason, while falling below 65% results in detention for that course.",
+    "source": "none",
+    "confidence_or_reasoning": "The student asked a general/personal question without providing their Student ID or course, so clarification is needed while providing the general attendance policy rules. | mode=llm | status=clarification_needed | retrieved: attendance_policy.txt, scholarship_renewal.txt, exam_eligibility_hall_ticket.txt | grounding: all figures found in evidence | confidence: n/a"
+  }
+]

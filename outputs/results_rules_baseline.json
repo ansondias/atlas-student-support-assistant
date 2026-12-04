@@ -1,0 +1,122 @@
+[
+  {
+    "query": "What is the minimum attendance to appear in exams?",
+    "answer": "Policy (exam_eligibility_hall_ticket.txt): A hall ticket is issued for a course only if: attendance is at least 75% (or condonation is approved), there are no pending university fees, and there are no library dues. Hall tickets are available for download on the student portal 7 days before the exams. Any dues or detention blocks the hall ticket until cleared.",
+    "source": "document: exam_eligibility_hall_ticket.txt",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | retrieved: exam_eligibility_hall_ticket.txt, exam_hall_rules.txt, attendance_policy.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is attendance condonation and what does it cost?",
+    "answer": "Policy (attendance_policy.txt): Minimum attendance is 75% in each course. Between 65% and 74.99%: the student may apply for condonation with a valid reason (medical certificate or university-authorised activity). Fee Rs 500 per course; apply within 3 working days of the attendance shortage list being published. Condonation is allowed for at most 2 courses per semester. Below 65%: the student is detained in that course (no condonation) and must repeat the course in its next offering. Attendance on the portal is updated every Monday. Medical leave needs a certificate submitted within 3 days of rejoining; leave does not count as attendance unless condonation is approved.",
+    "source": "document: attendance_policy.txt",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | retrieved: attendance_policy.txt, exam_eligibility_hall_ticket.txt, revaluation_policy.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What happens if my attendance is below 65%?",
+    "answer": "Please share your student ID (e.g. S2001) so I can check your record. Policy (attendance_policy.txt): Minimum attendance is 75% in each course. Between 65% and 74.99%: the student may apply for condonation with a valid reason (medical certificate or university-authorised activity). Fee Rs 500 per course; apply within 3 working days of the attendance shortage list being published. Condonation is allowed for at most 2 courses per semester. Below 65%: the student is detained in that course (no condonation) and must repeat the course in its next offering. Attendance on the portal is updated every Monday. Medical leave needs a certificate submitted within 3 days of rejoining; leave does not count as attendance unless condonation is approved.",
+    "source": "none",
+    "confidence_or_reasoning": "rule-based fallback: personal query without a student ID | mode=rules | status=clarification_needed | retrieved: attendance_policy.txt, scholarship_renewal.txt, grading_system.txt | grounding: unverified 2001 | confidence: medium (numbers not literally in evidence, may be computed: 2001)"
+  },
+  {
+    "query": "What are the pass marks and the grade point for A+?",
+    "answer": "Policy (grading_system.txt): Each course: internal assessment 40 marks + end-semester exam 60 marks. To pass, a student needs at least 40% overall and at least 40% in the end-semester exam. 10-point scale: O (90-100) = 10; A+ (80-89) = 9; A (70-79) = 8; B+ (60-69) = 7; B (50-59) = 6; C (40-49) = 5; F (below 40) = 0. SGPA is the credit-weighted average of grade points in a semester; CGPA is across semesters.",
+    "source": "document: grading_system.txt",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | retrieved: grading_system.txt, revaluation_policy.txt, supplementary_exams.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "How do I apply for revaluation and what is the fee?",
+    "answer": "Policy (revaluation_policy.txt): Apply within 7 days of result declaration on the portal. Fee: Rs 1,000 per course. A photocopy of the answer script costs Rs 500 per course. Revaluation results come within 15 working days. The revised marks are final (marks can go up or down). The fee is refunded if the grade improves. Only end-semester exam answer scripts can be revalued.",
+    "source": "document: revaluation_policy.txt",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | retrieved: revaluation_policy.txt, attendance_policy.txt, supplementary_exams.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is the supplementary exam fee and the maximum grade?",
+    "answer": "Policy (supplementary_exams.txt): Students with an F grade can appear in the supplementary exam, held about 4 weeks after results. Apply within 5 days of result declaration. Fee: Rs 1,500 per course. The maximum grade obtainable in a supplementary attempt is A (8 points). A maximum of 3 attempts is allowed per course. Courses with F count as active backlogs.",
+    "source": "document: supplementary_exams.txt",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | retrieved: supplementary_exams.txt, revaluation_policy.txt, result_publication.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "I lost my ID card. What should I do?",
+    "answer": "Policy (id_card_replacement.txt): Lost ID card: replacement fee Rs 300, ready in 5 working days. Damaged card: Rs 150. Report the loss to campus security; a one-day temporary pass is issued free. The ID card is mandatory for exams and the library.",
+    "source": "document: id_card_replacement.txt",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | retrieved: id_card_replacement.txt, exam_hall_rules.txt, scholarship_renewal.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is the library fine for a late book?",
+    "answer": "Policy (library_rules.txt): Each student can borrow 4 books for 14 days; books can be renewed twice. Fine: Rs 5 per day per overdue book. Lost book: twice the book price plus Rs 200. Reference books are not issued. The digital library is available 24x7. Library dues must be cleared for hall tickets and no-dues certificates.",
+    "source": "document: library_rules.txt",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | retrieved: library_rules.txt, exam_hall_rules.txt, hostel_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Until when can I change my elective?",
+    "answer": "Policy (add_drop_courses.txt): Elective courses can be added or dropped on the portal within the first 10 calendar days of the semester. Between day 11 and day 15, a change needs HOD approval and a Rs 500 fee. No changes after day 15.",
+    "source": "document: add_drop_courses.txt",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | retrieved: add_drop_courses.txt, grievance_antiragging.txt, exam_eligibility_hall_ticket.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is the anti-ragging helpline?",
+    "answer": "Policy (grievance_antiragging.txt): Submit grievances to the Grievance Redressal Cell via portal or drop box; they are resolved within 15 working days. Anonymous complaints are accepted. Ragging complaints: 24x7 anti-ragging helpline 1800-000-0001; action is initiated within 24 hours. For immediate safety, contact campus security.",
+    "source": "document: grievance_antiragging.txt",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | retrieved: grievance_antiragging.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is my attendance? ID S2003.",
+    "answer": "Attendance: Data Structures 92%, DBMS 88%, Operating Systems 90%, Computer Networks 91% (overall 90.2%).",
+    "source": "tool: check_attendance",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | tools called: check_attendance(student_id=S2003) | retrieved: attendance_policy.txt, scholarship_renewal.txt, exam_eligibility_hall_ticket.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Has the semester 3 result for S2002 been declared?",
+    "answer": "Semester 3 result not declared yet (last exam 12 days ago). Policy (result_publication.txt): Results are published on the student portal within 30 days of the last exam of the semester. Results are not shared over phone or email. Result declaration date starts the revaluation and supplementary application windows.",
+    "source": "document: result_publication.txt + tool: check_result_status",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | tools called: check_result_status(student_id=S2002, semester=3) | retrieved: result_publication.txt, supplementary_exams.txt, revaluation_policy.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What are my library dues? ID S2004.",
+    "answer": "Library dues: Rs 1450. 1 lost book: Operating System Concepts (price Rs 625). Policy (library_rules.txt): Each student can borrow 4 books for 14 days; books can be renewed twice. Fine: Rs 5 per day per overdue book. Lost book: twice the book price plus Rs 200. Reference books are not issued. The digital library is available 24x7. Library dues must be cleared for hall tickets and no-dues certificates.",
+    "source": "document: library_rules.txt + tool: check_library_dues",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | tools called: check_library_dues(student_id=S2004) | retrieved: library_rules.txt, exam_eligibility_hall_ticket.txt, id_card_replacement.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is the status of revaluation request REV-3002?",
+    "answer": "Revaluation request_id: REV-3002, student_id: S2002, course: Computer Networks, status: Completed, marks_before: 38, marks_after: 44, grade_before: F, grade_after: C. Policy (revaluation_policy.txt): Apply within 7 days of result declaration on the portal. Fee: Rs 1,000 per course. A photocopy of the answer script costs Rs 500 per course. Revaluation results come within 15 working days. The revised marks are final (marks can go up or down). The fee is refunded if the grade improves. Only end-semester exam answer scripts can be revalued.",
+    "source": "document: revaluation_policy.txt + tool: check_revaluation_status",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | tools called: check_revaluation_status(request_id=REV-3002) | retrieved: revaluation_policy.txt, result_publication.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Please request a bonafide certificate for S2001.",
+    "answer": "Request CERT-8101 created for a bonafide certificate: fee Rs 100, ready in 2 working days after payment. Requested - pay the fee on the portal to start processing. Policy (certificates_bonafide_transcript.txt): Bonafide certificate: Rs 100, ready in 2 working days. Transcript: Rs 500 per copy, ready in 7 working days. Duplicate degree certificate: Rs 2,000 (affidavit required). Fees are paid on the portal; processing starts after payment. The original degree certificate is issued at convocation.",
+    "source": "document: certificates_bonafide_transcript.txt + tool: request_certificate",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | tools called: request_certificate(student_id=S2001, certificate_type=bonafide) | retrieved: certificates_bonafide_transcript.txt, attendance_policy.txt, library_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "I'm S2002. Can I get a hall ticket for Data Structures?",
+    "answer": "Attendance: Data Structures 62%, DBMS 58%, Operating Systems 80%, Computer Networks 90% (overall 72.5%). Library dues: Rs 150. 2 books overdue by 15 days (Rs 5 per day per book). Policy (exam_eligibility_hall_ticket.txt): A hall ticket is issued for a course only if: attendance is at least 75% (or condonation is approved), there are no pending university fees, and there are no library dues. Hall tickets are available for download on the student portal 7 days before the exams. Any dues or detention blocks the hall ticket until cleared.",
+    "source": "document: exam_eligibility_hall_ticket.txt + tool: check_attendance + tool: check_library_dues",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | tools called: check_attendance(student_id=S2002); check_library_dues(student_id=S2002) | retrieved: exam_eligibility_hall_ticket.txt, exam_hall_rules.txt, library_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "I'm S2004. Can I still appear for Computer Networks?",
+    "answer": "Attendance: Data Structures 90%, DBMS 85%, Operating Systems 74%, Computer Networks 68% (overall 79.2%). Policy (exam_eligibility_hall_ticket.txt): A hall ticket is issued for a course only if: attendance is at least 75% (or condonation is approved), there are no pending university fees, and there are no library dues. Hall tickets are available for download on the student portal 7 days before the exams. Any dues or detention blocks the hall ticket until cleared.",
+    "source": "document: exam_eligibility_hall_ticket.txt + tool: check_attendance",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | tools called: check_attendance(student_id=S2004) | retrieved: exam_eligibility_hall_ticket.txt, exam_hall_rules.txt, library_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "S2003 here - results were declared and I want revaluation for Operating Systems.",
+    "answer": "Semester 3 result declared 10 days ago; grades: Data Structures O, DBMS A+, Operating Systems O, Computer Networks A+; SGPA 9.5. Policy (result_publication.txt): Results are published on the student portal within 30 days of the last exam of the semester. Results are not shared over phone or email. Result declaration date starts the revaluation and supplementary application windows.",
+    "source": "document: result_publication.txt + tool: check_result_status",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | tools called: check_result_status(student_id=S2003) | retrieved: result_publication.txt, revaluation_policy.txt, supplementary_exams.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Does the hostel Wi-Fi have a speed limit?",
+    "answer": "Policy (hostel_rules.txt): Curfew is 10:30 PM. Overnight leave needs an outpass with 24 hours notice and parent consent. Visitors are allowed in the lobby between 5 PM and 7 PM only. Late return without outpass: fine of Rs 1,000.",
+    "source": "document: hostel_rules.txt",
+    "confidence_or_reasoning": "rule-based fallback: keyword routing to tools + top BM25 policy document (verbatim) | mode=rules | status=answered | retrieved: hostel_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "How many classes can I miss?",
+    "answer": "Please share your student ID (e.g. S2001) so I can check your record.",
+    "source": "none",
+    "confidence_or_reasoning": "rule-based fallback: personal query without a student ID | mode=rules | status=clarification_needed | retrieved: attendance_policy.txt, scholarship_renewal.txt, exam_eligibility_hall_ticket.txt | grounding: unverified 2001 | confidence: medium (numbers not literally in evidence, may be computed: 2001)"
+  }
+]

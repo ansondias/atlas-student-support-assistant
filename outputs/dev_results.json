@@ -1,0 +1,74 @@
+[
+  {
+    "query": "I'm S2001 and I failed Computer Networks. Can I still apply for the supplementary exam, and what will it cost?",
+    "answer": "Yes, you can apply for the supplementary exam since results were declared 3 days ago (within the 5-day application window). The fee is Rs 1,500 for Computer Networks.",
+    "source": "document: supplementary_exams.txt + tool: check_result_status",
+    "confidence_or_reasoning": "Tool shows results for student S2001 were declared 3 days ago, and supplementary applications are allowed within 5 days of result declaration for courses with an F grade. | mode=llm | status=answered | tools called: check_result_status(student_id=S2001, semester=3) | retrieved: supplementary_exams.txt, revaluation_policy.txt, result_publication.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is the status of ticket TKT-7001?",
+    "answer": "Ticket TKT-7001 is currently Open and assigned to the Examination Cell under the Exam category (created 3 days ago).",
+    "source": "tool: get_ticket_status",
+    "confidence_or_reasoning": "Called get_ticket_status for TKT-7001 and reported the returned ticket status and details directly. | mode=llm | status=answered | tools called: get_ticket_status(ticket_id=TKT-7001) | retrieved: exam_eligibility_hall_ticket.txt, library_rules.txt, exam_hall_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Is my revaluation REV-3001 done yet?",
+    "answer": "Your revaluation request REV-3001 for Operating Systems is still under evaluation (submitted 5 working days ago).",
+    "source": "tool: check_revaluation_status",
+    "confidence_or_reasoning": "The revaluation status tool shows request REV-3001 is currently 'Under Evaluation'. | mode=llm | status=answered | tools called: check_revaluation_status(request_id=REV-3001) | retrieved: revaluation_policy.txt, result_publication.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Please request a transcript for S2003.",
+    "answer": "Your request for a transcript (Request ID: CERT-8101) has been successfully created. The fee is Rs 500, and it will be ready in 7 working days once payment is completed on the portal.",
+    "source": "tool: request_certificate",
+    "confidence_or_reasoning": "The student requested a transcript for student ID S2003, and the certificate request tool successfully generated the request with the correct fee and processing time. | mode=llm | status=answered | tools called: request_certificate(student_id=S2003, certificate_type=transcript) | retrieved: certificates_bonafide_transcript.txt, attendance_policy.txt, library_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "How much does a duplicate degree certificate cost?",
+    "answer": "A duplicate degree certificate costs Rs 2,000 and requires an affidavit.",
+    "source": "document: certificates_bonafide_transcript.txt",
+    "confidence_or_reasoning": "The certificate policy explicitly states that a duplicate degree certificate is Rs 2,000 with an affidavit required. | mode=llm | status=answered | retrieved: certificates_bonafide_transcript.txt, attendance_policy.txt, library_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Has my result been declared?",
+    "answer": "Could you please provide your student ID so I can check your result status? In general, results are published on the student portal within 30 days of the last exam of the semester.",
+    "source": "none",
+    "confidence_or_reasoning": "The student asked about their result declaration, but no student ID was provided to check individual records. General result publication information from the policy is supplied. | mode=llm | status=clarification_needed | retrieved: result_publication.txt, supplementary_exams.txt, revaluation_policy.txt | grounding: all figures found in evidence | confidence: n/a"
+  },
+  {
+    "query": "S2003 here. Will my merit scholarship be renewed this July?",
+    "answer": "Your overall attendance is 90.2% (which meets the 80% requirement) and you have no active backlogs from this semester. However, your cumulative CGPA across all semesters is not available in our records, so renewal depends on whether your overall CGPA is 8.0 or above.",
+    "source": "document: scholarship_renewal.txt + tool: check_result_status + tool: check_attendance",
+    "confidence_or_reasoning": "Checked overall attendance (90.2% >= 80%) and backlog status (none) via tools, but CGPA could not be verified from tool outputs, so full eligibility cannot be confirmed per scholarship_renewal.txt. | mode=llm | status=answered | tools called: check_result_status(semester=3, student_id=S2003); check_attendance(student_id=S2003) | retrieved: scholarship_renewal.txt, library_rules.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "What is today's canteen menu?",
+    "answer": "I do not have information regarding today's canteen menu.",
+    "source": "none",
+    "confidence_or_reasoning": "The query asks for canteen information, which is not covered by the academic and exam support policies or backend tools. | mode=llm | status=not_available | retrieved: none | grounding: all figures found in evidence | confidence: n/a"
+  },
+  {
+    "query": "What is the attendance of S2099?",
+    "answer": "No student record was found for ID S2099.",
+    "source": "tool: check_attendance",
+    "confidence_or_reasoning": "The attendance tool returned that no student was found for ID S2099. | mode=llm | status=answered | tools called: check_attendance(student_id=S2099) | retrieved: attendance_policy.txt, scholarship_renewal.txt, exam_eligibility_hall_ticket.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "Can I leave the exam hall 30 minutes after the exam starts?",
+    "answer": "No, you cannot leave the exam hall 30 minutes after the exam starts. According to the exam hall rules, no one may leave during the first 45 minutes of the exam.",
+    "source": "document: exam_hall_rules.txt",
+    "confidence_or_reasoning": "The exam hall rules explicitly state that no one may leave during the first 45 minutes, so leaving at 30 minutes is not permitted. | mode=llm | status=answered | retrieved: exam_hall_rules.txt, exam_eligibility_hall_ticket.txt, result_publication.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "I'm S2002. My DBMS internal marks are missing on the portal, please raise a ticket.",
+    "answer": "A support ticket (ID: TKT-7101) has been raised for your missing DBMS internal marks, assigned to the Academic Office with an expected response within 2 working days.",
+    "source": "tool: raise_ticket",
+    "confidence_or_reasoning": "The student requested to raise a ticket for missing internal marks, and the raise_ticket tool successfully generated ticket TKT-7101. | mode=llm | status=answered | tools called: raise_ticket(category=Exam, student_id=S2002, description=DBMS internal marks missing on the portal for student S2002) | retrieved: grading_system.txt, exam_eligibility_hall_ticket.txt, revaluation_policy.txt | grounding: all figures found in evidence | confidence: high"
+  },
+  {
+    "query": "How much do I owe the library?",
+    "answer": "To check your library dues, please provide your student ID. In general, library dues are charged at Rs 5 per day per overdue book.",
+    "source": "none",
+    "confidence_or_reasoning": "The query asks for a personal value (library dues) but no student ID was provided. The library rules state the fine rate of Rs 5 per day per overdue book. | mode=llm | status=clarification_needed | retrieved: library_rules.txt, exam_eligibility_hall_ticket.txt, id_card_replacement.txt | grounding: all figures found in evidence | confidence: n/a"
+  }
+]

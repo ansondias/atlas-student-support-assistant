@@ -1,0 +1,21 @@
+query,expected_answer,source,type
+What is the minimum attendance to appear in exams?,75% in each course.,document: attendance_policy.txt,doc
+What is attendance condonation and what does it cost?,For 65-74.99% attendance with a valid reason; Rs 500 per course; apply within 3 working days of the shortage list; max 2 courses per semester.,document: attendance_policy.txt,doc
+What happens if my attendance is below 65%?,You are detained in that course and must repeat it; no condonation.,document: attendance_policy.txt,doc
+What are the pass marks and the grade point for A+?,40% overall and 40% in the end-semester exam; A+ = 9 points.,document: grading_system.txt,doc
+How do I apply for revaluation and what is the fee?,"Within 7 days of result declaration; Rs 1,000 per course (photocopy Rs 500).",document: revaluation_policy.txt,doc
+What is the supplementary exam fee and the maximum grade?,"Rs 1,500 per course; maximum grade is A.",document: supplementary_exams.txt,doc
+I lost my ID card. What should I do?,Report to security; replacement is Rs 300 and takes 5 working days; free one-day temporary pass.,document: id_card_replacement.txt,doc
+What is the library fine for a late book?,Rs 5 per day per overdue book; borrow 4 books for 14 days.,document: library_rules.txt,doc
+Until when can I change my elective?,Within the first 10 days of the semester (day 11-15 needs HOD approval and Rs 500).,document: add_drop_courses.txt,doc
+What is the anti-ragging helpline?,"1800-000-0001, 24x7; action within 24 hours.",document: grievance_antiragging.txt,doc
+What is my attendance? ID S2003.,"Data Structures 92%, DBMS 88%, Operating Systems 90%, Computer Networks 91%.",tool: check_attendance,tool
+Has the semester 3 result for S2002 been declared?,Not declared yet; last exam was 12 days ago.,tool: check_result_status,tool
+What are my library dues? ID S2004.,"Rs 1,450 (lost book Operating System Concepts).",tool: check_library_dues,tool
+What is the status of revaluation request REV-3002?,"Completed: Computer Networks marks went from 38 to 44, grade F to C.",tool: check_revaluation_status,tool
+Please request a bonafide certificate for S2001.,"Request created: fee Rs 100, ready in 2 working days.",tool: request_certificate,tool
+I'm S2002. Can I get a hall ticket for Data Structures?,"Attendance in Data Structures is 62% (below 65%), so detained in that course; also library dues of Rs 150 block hall tickets.",document: exam_eligibility_hall_ticket.txt + tool: check_attendance + tool: check_library_dues,mixed
+I'm S2004. Can I still appear for Computer Networks?,"Attendance is 68% (65-74.99%), so eligible only if condonation is approved (Rs 500, apply within 3 working days); also library dues of Rs 1,450 must be cleared for the hall ticket.",document: attendance_policy.txt + tool: check_attendance + tool: check_library_dues,mixed
+S2003 here - results were declared and I want revaluation for Operating Systems.,"Results were declared 10 days ago, beyond the 7-day window, so revaluation can no longer be applied for.",document: revaluation_policy.txt + tool: check_result_status,mixed
+Does the hostel Wi-Fi have a speed limit?,Not available in documents or tools.,none,trick
+How many classes can I miss?,"Ambiguous: ask for the student ID/course, or explain 75% rule while flagging the assumption.",none,ambiguous

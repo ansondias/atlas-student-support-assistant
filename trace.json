@@ -1,0 +1,702 @@
+[
+  {
+    "query": "What is the minimum attendance to appear in exams?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "The minimum attendance required to appear in exams is 75% in each course.",
+      "documents_used": [
+        "attendance_policy.txt"
+      ],
+      "reasoning": "The attendance policy states that the minimum required attendance in each course is 75%."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "exam_eligibility_hall_ticket.txt",
+      "exam_hall_rules.txt",
+      "attendance_policy.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "What is attendance condonation and what does it cost?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Attendance condonation is a relief provision for students with between 65% and 74.99% attendance in a course, allowing them to appear for exams if they have a valid reason (medical certificate or university-authorised activity). It costs Rs 500 per course and must be applied for within 3 working days of the attendance shortage list being published, for at most 2 courses per semester.",
+      "documents_used": [
+        "attendance_policy.txt"
+      ],
+      "reasoning": "The attendance policy defines condonation eligibility for the 65% to 74.99% bracket, the fee of Rs 500 per course, the application window of 3 working days, and the limit of at most 2 courses per semester."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "attendance_policy.txt",
+      "exam_eligibility_hall_ticket.txt",
+      "revaluation_policy.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "What happens if my attendance is below 65%?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "If your attendance falls below 65% in a course, you are detained in that course (no condonation is allowed) and must repeat the course in its next offering.",
+      "documents_used": [
+        "attendance_policy.txt"
+      ],
+      "reasoning": "The attendance policy states that attendance below 65% results in detention with no condonation, requiring the course to be repeated."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "attendance_policy.txt",
+      "scholarship_renewal.txt",
+      "grading_system.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "What are the pass marks and the grade point for A+?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "To pass a course, a student needs at least 40% overall (with internal assessment worth 40 marks and the end-semester exam worth 60 marks) and at least 40% in the end-semester exam. For an A+ grade, the mark range is 80-89, which corresponds to a grade point of 9 on the 10-point scale.",
+      "documents_used": [
+        "grading_system.txt"
+      ],
+      "reasoning": "The grading system policy explicitly states the passing criteria (40% overall and 40% in the end-sem) and the grading scale where A+ corresponds to 80-89 marks and 9 grade points."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "grading_system.txt",
+      "revaluation_policy.txt",
+      "supplementary_exams.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "How do I apply for revaluation and what is the fee?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "You can apply for revaluation on the portal within 7 days of result declaration. The fee is Rs 1,000 per course.",
+      "documents_used": [
+        "revaluation_policy.txt"
+      ],
+      "reasoning": "The revaluation policy explicitly states the application window (7 days from result declaration) and the fee (Rs 1,000 per course)."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "revaluation_policy.txt",
+      "attendance_policy.txt",
+      "supplementary_exams.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "What is the supplementary exam fee and the maximum grade?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "The supplementary exam fee is Rs 1,500 per course, and the maximum grade obtainable in a supplementary attempt is A (8 points).",
+      "documents_used": [
+        "supplementary_exams.txt"
+      ],
+      "reasoning": "The supplementary exam policy explicitly states the fee of Rs 1,500 per course and the maximum grade of A (8 points)."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "supplementary_exams.txt",
+      "revaluation_policy.txt",
+      "result_publication.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "I lost my ID card. What should I do?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Report the loss to campus security to get a free one-day temporary pass. For a permanent replacement, the fee is Rs 300 and the new card will be ready in 5 working days.",
+      "documents_used": [
+        "id_card_replacement.txt"
+      ],
+      "reasoning": "The query asks what to do upon losing an ID card, which is directly addressed by the id_card_replacement policy stating the reporting procedure, temporary pass, replacement fee, and processing time."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "id_card_replacement.txt",
+      "exam_hall_rules.txt",
+      "scholarship_renewal.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "What is the library fine for a late book?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "The library fine for a late book is Rs 5 per day per overdue book.",
+      "documents_used": [
+        "library_rules.txt"
+      ],
+      "reasoning": "The library rules policy document specifies the exact fine amount for overdue books."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "library_rules.txt",
+      "exam_hall_rules.txt",
+      "hostel_rules.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "Until when can I change my elective?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Elective courses can be added or dropped on the portal within the first 10 calendar days of the semester. Between day 11 and day 15, a change requires HOD approval and a Rs 500 fee, and no changes are allowed after day 15.",
+      "documents_used": [
+        "add_drop_courses.txt"
+      ],
+      "reasoning": "The query asks about the deadline to change an elective, which is directly answered by the add/drop policy giving the day limits, approval requirement, and fee."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "add_drop_courses.txt",
+      "grievance_antiragging.txt",
+      "exam_eligibility_hall_ticket.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "What is the anti-ragging helpline?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "The 24x7 anti-ragging helpline is 1800-000-0001, and action on ragging complaints is initiated within 24 hours.",
+      "documents_used": [
+        "grievance_antiragging.txt"
+      ],
+      "reasoning": "The anti-ragging helpline and action timeframe are directly stated in the grievance and anti-ragging policy document."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "grievance_antiragging.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "What is my attendance? ID S2003.",
+    "entities": {
+      "student_ids": [
+        "S2003"
+      ]
+    },
+    "tools_offered": [
+      "check_attendance",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Your attendance per course is: Data Structures: 92%, DBMS: 88%, Operating Systems: 90%, and Computer Networks: 91% (overall: 90.2%).",
+      "documents_used": [],
+      "reasoning": "Retrieved live attendance percentages for student S2003 across all enrolled courses using the check_attendance tool."
+    },
+    "tool_calls": [
+      {
+        "name": "check_attendance",
+        "args": {
+          "student_id": "S2003"
+        },
+        "result": {
+          "found": true,
+          "student_id": "S2003",
+          "name": "Meera Desai",
+          "course_attendance_percent": {
+            "Data Structures": 92,
+            "DBMS": 88,
+            "Operating Systems": 90,
+            "Computer Networks": 91
+          },
+          "overall_percent": 90.2,
+          "updated": "last Monday",
+          "policy_annotation (attendance_policy.txt, per course)": {
+            "Data Structures": "92% >= 75%: meets the attendance requirement",
+            "DBMS": "88% >= 75%: meets the attendance requirement",
+            "Operating Systems": "90% >= 75%: meets the attendance requirement",
+            "Computer Networks": "91% >= 75%: meets the attendance requirement"
+          }
+        }
+      }
+    ],
+    "docs_seen": [
+      "attendance_policy.txt",
+      "scholarship_renewal.txt",
+      "exam_eligibility_hall_ticket.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "Has the semester 3 result for S2002 been declared?",
+    "entities": {
+      "student_ids": [
+        "S2002"
+      ],
+      "semester": 3
+    },
+    "tools_offered": [
+      "check_result_status",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "No, the semester 3 results for student S2002 have not been declared yet (the last exam was 12 days ago).",
+      "documents_used": [],
+      "reasoning": "The check_result_status tool indicates the result status is 'Not Declared' for student S2002 in semester 3."
+    },
+    "tool_calls": [
+      {
+        "name": "check_result_status",
+        "args": {
+          "semester": 3,
+          "student_id": "S2002"
+        },
+        "result": {
+          "found": true,
+          "student_id": "S2002",
+          "semester": 3,
+          "status": "Not Declared",
+          "last_exam_days_ago": 12
+        }
+      }
+    ],
+    "docs_seen": [
+      "result_publication.txt",
+      "supplementary_exams.txt",
+      "revaluation_policy.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "What are my library dues? ID S2004.",
+    "entities": {
+      "student_ids": [
+        "S2004"
+      ]
+    },
+    "tools_offered": [
+      "check_library_dues",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Your library dues are Rs 1,450, which includes 1 lost book (Operating System Concepts, priced at Rs 625).",
+      "documents_used": [],
+      "reasoning": "Called check_library_dues for S2004, returning Rs 1,450 in dues and details."
+    },
+    "tool_calls": [
+      {
+        "name": "check_library_dues",
+        "args": {
+          "student_id": "S2004"
+        },
+        "result": {
+          "found": true,
+          "student_id": "S2004",
+          "dues_inr": 1450,
+          "details": "1 lost book: Operating System Concepts (price Rs 625)."
+        }
+      }
+    ],
+    "docs_seen": [
+      "library_rules.txt",
+      "exam_eligibility_hall_ticket.txt",
+      "id_card_replacement.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "What is the status of revaluation request REV-3002?",
+    "entities": {
+      "revaluation_ids": [
+        "REV-3002"
+      ]
+    },
+    "tools_offered": [
+      "check_revaluation_status",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Revaluation request REV-3002 for Computer Networks is completed. The marks changed from 38 to 44, and the grade improved from F to C.",
+      "documents_used": [],
+      "reasoning": "The live tool check_revaluation_status returned the completion status and updated marks for REV-3002."
+    },
+    "tool_calls": [
+      {
+        "name": "check_revaluation_status",
+        "args": {
+          "request_id": "REV-3002"
+        },
+        "result": {
+          "found": true,
+          "request_id": "REV-3002",
+          "student_id": "S2002",
+          "course": "Computer Networks",
+          "status": "Completed",
+          "marks_before": 38,
+          "marks_after": 44,
+          "grade_before": "F",
+          "grade_after": "C"
+        }
+      }
+    ],
+    "docs_seen": [
+      "revaluation_policy.txt",
+      "result_publication.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "Please request a bonafide certificate for S2001.",
+    "entities": {
+      "student_ids": [
+        "S2001"
+      ]
+    },
+    "tools_offered": [
+      "request_certificate",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "Your bonafide certificate request for student ID S2001 has been registered (Request ID: CERT-8101). The fee is Rs 100, and it will be ready in 2 working days after payment on the portal.",
+      "documents_used": [],
+      "reasoning": "The student explicitly asked for a bonafide certificate, so the request_certificate tool was called successfully and the details from its output are reported."
+    },
+    "tool_calls": [
+      {
+        "name": "request_certificate",
+        "args": {
+          "student_id": "S2001",
+          "certificate_type": "bonafide"
+        },
+        "result": {
+          "success": true,
+          "request_id": "CERT-8101",
+          "certificate_type": "bonafide",
+          "fee_inr": 100,
+          "working_days": 2,
+          "status": "Requested - pay the fee on the portal to start processing"
+        }
+      }
+    ],
+    "docs_seen": [
+      "certificates_bonafide_transcript.txt",
+      "attendance_policy.txt",
+      "library_rules.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "I'm S2002. Can I get a hall ticket for Data Structures?",
+    "entities": {
+      "student_ids": [
+        "S2002"
+      ]
+    },
+    "tools_offered": [
+      "check_attendance",
+      "check_library_dues",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "You cannot get a hall ticket for Data Structures because your attendance in that course is 62% (detained, as it is below 65%) and you have Rs 150 in outstanding library dues.",
+      "documents_used": [
+        "exam_eligibility_hall_ticket.txt"
+      ],
+      "reasoning": "Data Structures attendance is 62% (<65% detention threshold) and library dues are Rs 150, violating the hall ticket eligibility policy."
+    },
+    "tool_calls": [
+      {
+        "name": "check_attendance",
+        "args": {
+          "student_id": "S2002"
+        },
+        "result": {
+          "found": true,
+          "student_id": "S2002",
+          "name": "Vikram Rao",
+          "course_attendance_percent": {
+            "Data Structures": 62,
+            "DBMS": 58,
+            "Operating Systems": 80,
+            "Computer Networks": 90
+          },
+          "overall_percent": 72.5,
+          "updated": "last Monday",
+          "policy_annotation (attendance_policy.txt, per course)": {
+            "Data Structures": "62% < 65%: detained in this course (no condonation)",
+            "DBMS": "58% < 65%: detained in this course (no condonation)",
+            "Operating Systems": "80% >= 75%: meets the attendance requirement",
+            "Computer Networks": "90% >= 75%: meets the attendance requirement"
+          }
+        }
+      },
+      {
+        "name": "check_library_dues",
+        "args": {
+          "student_id": "S2002"
+        },
+        "result": {
+          "found": true,
+          "student_id": "S2002",
+          "dues_inr": 150,
+          "details": "2 books overdue by 15 days (Rs 5 per day per book)."
+        }
+      }
+    ],
+    "docs_seen": [
+      "exam_eligibility_hall_ticket.txt",
+      "exam_hall_rules.txt",
+      "library_rules.txt",
+      "attendance_policy.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "I'm S2004. Can I still appear for Computer Networks?",
+    "entities": {
+      "student_ids": [
+        "S2004"
+      ]
+    },
+    "tools_offered": [
+      "check_attendance",
+      "check_library_dues",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "You are not yet eligible to appear for Computer Networks because your attendance is 68% (which requires condonation approval since it falls in the 65–74.99% band) and you have Rs 1,450 in library dues. You can become eligible if your condonation is approved and you clear your library dues.",
+      "documents_used": [
+        "exam_eligibility_hall_ticket.txt"
+      ],
+      "reasoning": "Student S2004 has 68% attendance in Computer Networks (requiring condonation) and Rs 1,450 library dues, both of which must be resolved for exam eligibility according to the hall ticket policy."
+    },
+    "tool_calls": [
+      {
+        "name": "check_attendance",
+        "args": {
+          "student_id": "S2004"
+        },
+        "result": {
+          "found": true,
+          "student_id": "S2004",
+          "name": "Arjun Singh",
+          "course_attendance_percent": {
+            "Data Structures": 90,
+            "DBMS": 85,
+            "Operating Systems": 74,
+            "Computer Networks": 68
+          },
+          "overall_percent": 79.2,
+          "updated": "last Monday",
+          "policy_annotation (attendance_policy.txt, per course)": {
+            "Data Structures": "90% >= 75%: meets the attendance requirement",
+            "DBMS": "85% >= 75%: meets the attendance requirement",
+            "Operating Systems": "74% is between 65% and 75%: eligible only if condonation is approved (condonation needs a valid reason, fee Rs 500 per course, apply within 3 working days of the shortage list)",
+            "Computer Networks": "68% is between 65% and 75%: eligible only if condonation is approved (condonation needs a valid reason, fee Rs 500 per course, apply within 3 working days of the shortage list)"
+          }
+        }
+      },
+      {
+        "name": "check_library_dues",
+        "args": {
+          "student_id": "S2004"
+        },
+        "result": {
+          "found": true,
+          "student_id": "S2004",
+          "dues_inr": 1450,
+          "details": "1 lost book: Operating System Concepts (price Rs 625)."
+        }
+      }
+    ],
+    "docs_seen": [
+      "exam_eligibility_hall_ticket.txt",
+      "exam_hall_rules.txt",
+      "library_rules.txt",
+      "attendance_policy.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "S2003 here - results were declared and I want revaluation for Operating Systems.",
+    "entities": {
+      "student_ids": [
+        "S2003"
+      ]
+    },
+    "tools_offered": [
+      "check_result_status",
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "answered",
+    "final": {
+      "status": "answered",
+      "answer": "For student S2003, results for semester 3 were declared 10 days ago. The revaluation application window is 7 days from result declaration, so the deadline has passed. Furthermore, you received an O grade in Operating Systems, so revaluation is not needed.",
+      "documents_used": [
+        "revaluation_policy.txt"
+      ],
+      "reasoning": "Checked result status for S2003 (declared 10 days ago) and applied the 7-day revaluation policy window from revaluation_policy.txt."
+    },
+    "tool_calls": [
+      {
+        "name": "check_result_status",
+        "args": {
+          "student_id": "S2003",
+          "semester": 3
+        },
+        "result": {
+          "found": true,
+          "student_id": "S2003",
+          "semester": 3,
+          "status": "Declared",
+          "declared_days_ago": 10,
+          "grades": {
+            "Data Structures": "O",
+            "DBMS": "A+",
+            "Operating Systems": "O",
+            "Computer Networks": "A+"
+          },
+          "sgpa": 9.5,
+          "policy_annotation (revaluation_policy.txt, supplementary_exams.txt)": {
+            "revaluation_window": "7 days; declared 10 days ago -> closed (3 days past)",
+            "supplementary_window": "5 days; declared 10 days ago -> closed (5 days past)",
+            "active_backlogs (supplementary_exams.txt: courses with F count as active backlogs)": "none - no F grades this semester",
+            "gpa_note": "sgpa is this semester's GPA only. CGPA (across all semesters) is NOT available from any tool - do not treat SGPA as CGPA; say CGPA could not be verified."
+          }
+        }
+      }
+    ],
+    "docs_seen": [
+      "result_publication.txt",
+      "revaluation_policy.txt",
+      "supplementary_exams.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "Does the hostel Wi-Fi have a speed limit?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "not_available",
+    "final": {
+      "status": "not_available",
+      "answer": "I don't have that information. The hostel rules policy document does not mention anything about Wi-Fi speed limits.",
+      "documents_used": [],
+      "reasoning": "The retrieved hostel rules document contains information about curfew, leave, visitors, and fines, but has no mention of Wi-Fi or internet speed limits."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "hostel_rules.txt"
+    ],
+    "error": null
+  },
+  {
+    "query": "How many classes can I miss?",
+    "entities": {},
+    "tools_offered": [
+      "search_policies"
+    ],
+    "mode": "llm",
+    "status": "clarification_needed",
+    "final": {
+      "status": "clarification_needed",
+      "answer": "Could you please provide your Student ID and the specific course you are asking about so I can check your current attendance? In general, the minimum attendance required is 75% in each course. If your attendance falls between 65% and 74.99%, you may apply for condonation with a valid reason, while falling below 65% results in detention for that course.",
+      "documents_used": [
+        "attendance_policy.txt"
+      ],
+      "reasoning": "The student asked a general/personal question without providing their Student ID or course, so clarification is needed while providing the general attendance policy rules."
+    },
+    "tool_calls": [],
+    "docs_seen": [
+      "attendance_policy.txt",
+      "scholarship_renewal.txt",
+      "exam_eligibility_hall_ticket.txt"
+    ],
+    "error": null
+  }
+]
